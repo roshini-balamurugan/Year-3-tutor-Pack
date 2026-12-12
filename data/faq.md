@@ -31,3 +31,20 @@ It is ready in two working days.
 ## Fee payment
 Pay the semester fee on the student portal or at the accounts office.
 Keep the receipt. Ask the accounts office about the last date.
+
+## College working hours
+The college works from 9:15 am to 5:00 pm.
+
+## ID card
+Students must wear their college ID card every day.
+
+## Placement training
+Students can contact the placement cell for placement training details.
+Many experienced faculties are available in Training and Placement Cell to clarify your doubts.
+
+## Sports facilities
+Students can contact the physical education department for sports details.
+They brings interested students to many tournaments and make them win a trophy.
+
+## Wi-Fi facility
+Students can contact the IT department for campus Wi-Fi support.
