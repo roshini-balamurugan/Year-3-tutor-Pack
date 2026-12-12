@@ -1,0 +1,5 @@
+1. Did it change only what I asked?
+2. Do I understand each line?
+3. Is any key or personal data inside?
+4. Is a new package really needed?
+5. Does it run and pass tests?
