@@ -30,3 +30,11 @@ def test_unrelated_question():
 
 def test_fee_payment():
     assert title_for("How do I pay my fee?") == "Fee payment"
+
+
+def test_department_timetable():
+    assert title_for("Where can I get my department timetable?") == "Department timetable"
+
+
+def test_college_lunch_timing():
+    assert title_for("What is the college lunch timing?") == "College lunch timing"

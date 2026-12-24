@@ -48,3 +48,13 @@ They brings interested students to many tournaments and make them win a trophy.
 
 ## Wi-Fi facility
 Students can contact the IT department for campus Wi-Fi support.
+
+## Department timetable
+Students can contact their department office or class tutor
+to get the latest department-wise timetable.
+Timetable changes will be shared through official department notices.
+
+## College lunch timing
+Students can check the latest lunch break timing through
+the official college notice or their department office.
+Lunch timings may change based on the college schedule.
