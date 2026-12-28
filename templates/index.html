@@ -1,34 +1,149 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>College FAQ Helper</title>
+  <title>Campus Buddy - College Assistant</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 <main>
-  <h1>College FAQ Helper</h1>
-  <p>Ask about library timings, exams, attendance, bus pass, hostel, department timetable, lunch timing or certificates.</p>
-  <form method="post">
-    <label for="question">Your question</label>
-    <input id="question" name="question" value="{{ question }}" autofocus>
-    <button type="submit">Ask</button>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">🎓</span>
+      <div>
+        <h2>Campus Buddy</h2>
+        <p>AI College Assistant</p>
+      </div>
+    </div>
+    <span class="online">● Online</span>
+  </header>
+
+  <section class="welcome">
+    <h1>Hello, Student! 👋</h1>
+    <p>Your smart college companion. Ask anything about your campus.</p>
+  </section>
+
+  <form method="post" id="questionForm">
+    <label for="question">Ask your question</label>
+    <textarea id="question" name="question"
+      placeholder="Type your question here..." rows="3"
+      required>{{ question }}</textarea>
+
+    <div class="input-actions">
+      <div class="voice-controls">
+        <select id="language" aria-label="Voice language">
+          <option value="en-IN">English</option>
+          <option value="ta-IN">தமிழ்</option>
+        </select>
+        <button type="button" id="micButton" class="icon-button"
+          title="Speak your question">🎙️</button>
+      </div>
+      <button type="submit">Ask ➤</button>
+    </div>
+    <p id="voiceStatus" class="note">Type or speak your question.</p>
   </form>
+
+  <section class="quick-section">
+    <h3>Quick Questions</h3>
+    <div class="quick-grid">
+      <button type="button" class="quick-card" data-question="When does the library open?">📚 Library</button>
+      <button type="button" class="quick-card" data-question="How do I get my exam hall ticket?">📅 Exams</button>
+      <button type="button" class="quick-card" data-question="How can I apply for a bus pass?">🚌 Transport</button>
+      <button type="button" class="quick-card" data-question="What is the college lunch timing?">🍽️ Lunch timing</button>
+      <button type="button" class="quick-card" data-question="How can I get campus Wi-Fi support?">📶 Wi-Fi</button>
+      <button type="button" class="quick-card" data-question="What are the hostel rules?">🏫 Hostel</button>
+    </div>
+  </section>
+
   {% if result %}
   <section class="reply {{ result.mode }}">
-    <p>{{ result.answer }}</p>
+    <div class="answer-heading">
+      <h3>AI Answer</h3>
+      <span class="answer-badge">FAQ answer</span>
+    </div>
+    <p id="answerText">{{ result.answer }}</p>
+
     {% if result.source %}
-    <p class="source">Source: FAQ section "{{ result.source }}"</p>
+    <p class="source">Source: {{ result.source }}</p>
     {% endif %}
+
     {% if result.mode == "ai" %}
     <p class="note">Written by AI from the FAQ. Check important details.</p>
     {% endif %}
+
     {% if result.mode == "faq" %}
     <p class="note">This is the FAQ text itself. AI was not used.</p>
     {% endif %}
+
+    <button type="button" id="speakButton" class="listen-button">
+      🔊 Listen to answer
+    </button>
   </section>
   {% endif %}
 </main>
+
+<script>
+  const questionInput = document.getElementById("question");
+  const language = document.getElementById("language");
+  const voiceStatus = document.getElementById("voiceStatus");
+
+  document.querySelectorAll(".quick-card").forEach(card => {
+    card.addEventListener("click", () => {
+      questionInput.value = card.dataset.question;
+      questionInput.focus();
+    });
+  });
+
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  const micButton = document.getElementById("micButton");
+
+  if (SpeechRecognition) {
+    const recognition = new SpeechRecognition();
+    recognition.interimResults = false;
+
+    micButton.addEventListener("click", () => {
+      recognition.lang = language.value;
+      voiceStatus.textContent = "Listening... Speak now.";
+      recognition.start();
+    });
+
+    recognition.onresult = event => {
+      questionInput.value = event.results[0][0].transcript;
+      voiceStatus.textContent = "Voice captured. Press Ask to get your answer.";
+    };
+
+    recognition.onerror = () => {
+      voiceStatus.textContent = "Voice recognition error. Please try again.";
+    };
+
+    recognition.onend = () => {
+      if (voiceStatus.textContent === "Listening... Speak now.") {
+        voiceStatus.textContent = "You can try speaking again.";
+      }
+    };
+  } else {
+    micButton.disabled = true;
+    voiceStatus.textContent =
+      "Voice input is not supported in this browser. Try Chrome.";
+  }
+
+  const speakButton = document.getElementById("speakButton");
+  const answerText = document.getElementById("answerText");
+
+  if (speakButton && answerText) {
+    speakButton.addEventListener("click", () => {
+      speechSynthesis.cancel();
+
+      const speech = new SpeechSynthesisUtterance(answerText.textContent);
+      speech.lang = language.value;
+      speechSynthesis.speak(speech);
+    });
+  }
+</script>
 </body>
 </html>
+
