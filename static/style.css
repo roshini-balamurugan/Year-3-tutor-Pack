@@ -5,8 +5,8 @@
 
 body {
   font-family: 'Segoe UI', system-ui, sans-serif;
-  background: #0b1220;
-  color: #f1f5f9;
+  background: #354B68;
+  color: #f8fafc;
   margin: 0;
   min-height: 100vh;
   padding: 30px 16px;
@@ -16,47 +16,48 @@ main {
   max-width: 850px;
   margin: 20px auto;
   padding: 28px;
-  background: #111c2e;
-  border: 1px solid #26364d;
+  background: #405A78;
+  border: 1px solid #60758F;
   border-radius: 22px;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, .3);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, .2);
 }
 
 h1 {
-  color: #f8fafc;
+  color: #ffffff;
   margin-top: 0;
   font-size: 2rem;
 }
 
 h2, h3 {
-  color: #e2e8f0;
+  color: #f1f5f9;
 }
 
 p {
   line-height: 1.6;
-  color: #cbd5e1;
+  color: #e0e8f0;
 }
 
 label {
   display: block;
   font-weight: 600;
   margin-bottom: .5rem;
-  color: #e2e8f0;
+  color: #ffffff;
 }
 
-input {
+input, textarea, select {
+  box-sizing: border-box;
   width: 100%;
   padding: 14px;
   font-size: 1rem;
-  color: #f8fafc;
-  background: #1e293b;
-  border: 1px solid #475569;
+  color: #ffffff;
+  background: #4B6380;
+  border: 1px solid #8296AD;
   border-radius: 12px;
 }
 
-input:focus {
-  outline: 2px solid #3b82f6;
-  border-color: #3b82f6;
+input:focus, textarea:focus {
+  outline: 2px solid #93c5fd;
+  border-color: #93c5fd;
 }
 
 button {
@@ -79,39 +80,24 @@ button:hover {
   margin-top: 24px;
   padding: 18px;
   border-left: 5px solid #22c55e;
-  background: #172b36;
+  background: #405F5C;
   border-radius: 10px;
 }
 
 .reply.unknown,
 .reply.error {
-  border-color: #f59e0b;
-  background: #332819;
+  border-color: #fbbf24;
+  background: #665238;
 }
 
 .source {
   font-weight: 600;
-  color: #60a5fa;
+  color: #bfdbfe;
 }
 
 .note {
-  color: #94a3b8;
+  color: #E0E8F0;
   font-size: .9rem;
-}
-
-@media (max-width: 600px) {
-  body {
-    padding: 12px;
-  }
-
-  main {
-    margin: 8px auto;
-    padding: 20px;
-  }
-
-  h1 {
-    font-size: 1.6rem;
-  }
 }
 
 /* Campus Buddy layout */
@@ -120,7 +106,7 @@ button:hover {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #334155;
+  border-bottom: 1px solid #8296AD;
   padding-bottom: 20px;
   margin-bottom: 28px;
 }
@@ -140,16 +126,16 @@ button:hover {
 
 .brand h2 {
   margin: 0;
-  color: #f8fafc;
+  color: #ffffff;
 }
 
 .brand p {
   margin: 3px 0 0;
-  color: #94a3b8;
+  color: #dbeafe;
 }
 
 .online {
-  color: #22c55e;
+  color: #86efac;
   font-size: 13px;
 }
 
@@ -162,12 +148,7 @@ button:hover {
 }
 
 textarea {
-  width: 100%;
-  padding: 15px;
-  background: #1e293b;
-  color: white;
-  border: 1px solid #475569;
-  border-radius: 12px;
+  min-height: 95px;
   font: inherit;
   resize: vertical;
 }
@@ -187,11 +168,8 @@ textarea {
 }
 
 select {
+  width: auto;
   padding: 9px;
-  border-radius: 8px;
-  background: #1e293b;
-  color: white;
-  border: 1px solid #475569;
 }
 
 .icon-button {
@@ -213,14 +191,14 @@ select {
   margin: 0;
   padding: 20px;
   text-align: left;
-  background: #1e293b;
-  color: #e2e8f0;
-  border: 1px solid #334155;
+  background: #4B6380;
+  color: #ffffff;
+  border: 1px solid #8296AD;
   border-radius: 12px;
 }
 
 .quick-card:hover {
-  background: #263b59;
+  background: #587493;
 }
 
 .answer-heading h3 {
@@ -228,12 +206,27 @@ select {
 }
 
 .answer-badge {
-  color: #4ade80;
+  color: #bbf7d0;
   font-size: 12px;
 }
 
 .listen-button {
-  background: #1e40af;
+  background: #2563eb;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+
+  main {
+    margin: 8px auto;
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
 }
 
 @media (max-width: 500px) {
@@ -245,4 +238,3 @@ select {
     align-items: flex-start;
   }
 }
-
